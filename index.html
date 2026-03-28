@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="hi" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TV100 News - हिंदी न्यूज़ चैनल</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@300;400;500;600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #E30613;
+  --red-dark: #B5050F;
+  --red-light: #FF1A2B;
+  --silver: #C0C0C0;
+  --silver-dark: #999;
+  --gold: #D4AF37;
+  --bg: #FFFFFF;
+  --bg2: #F5F5F5;
+  --bg3: #EFEFEF;
+  --text: #1A1A1A;
+  --text2: #444;
+  --text3: #888;
+  --border: #E0E0E0;
+  --card-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  --header-h: 70px;
+}
+[data-theme="dark"] {
+  --bg: #111;
+  --bg2: #1C1C1C;
+  --bg3: #252525;
+  --text: #F0F0F0;
+  --text2: #CCCCCC;
+  --text3: #888;
+  --border: #333;
+  --card-shadow: 0 2px 12px rgba(0,0,0,0.4);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Noto Sans Devanagari',sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+a { text-decoration:none; color:inherit; }
+img { max-width:100%; display:block; }
+
+/* ── TOP BAR ── */
+.topbar {
+  background:#1A1A1A;
+  color:#ccc;
+  font-size:11px;
+  padding:4px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.topbar a { color:#ccc; margin:0 6px; transition:color .2s; }
+.topbar a:hover { color:var(--red); }
+.topbar-left,.topbar-right { display:flex; align-items:center; gap:4px; flex-wrap:wrap; }
+.topbar-sep { color:#555; margin:0 4px; }
+.topbar .date-str { color:#aaa; }
+.wa-btn {
+  background:#25D366;
+  color:#fff !important;
+  padding:2px 8px;
+  border-radius:10px;
+  font-size:10px;
+  font-weight:600;
+  display:inline-flex; align-items:center; gap:4px;
+}
+
+/* ── LOGO ── */
+.logo-wrap { display:flex; align-items:center; cursor:pointer; user-select:none; flex-shrink:0; }
+.logo-box {
+  display:flex;
+  align-items:stretch;
+  border-radius:8px;
+  overflow:hidden;
+  box-shadow:0 4px 18px rgba(227,6,19,0.45), 0 1px 0 rgba(255,255,255,0.3) inset;
+  height:44px;
+  border:1.5px solid rgba(255,255,255,0.15);
+  position:relative;
+}
+.logo-tv {
+  background:linear-gradient(135deg,#fff 0%,#f0f0f0 100%);
+  padding:4px 10px;
+  display:flex; align-items:center; justify-content:center;
+  position:relative;
+}
+.logo-tv::after {
+  content:'';
+  position:absolute; right:0; top:0; bottom:0; width:2px;
+  background:linear-gradient(to bottom,rgba(200,0,0,0.3),rgba(200,0,0,0.8),rgba(200,0,0,0.3));
+}
+.logo-tv span {
+  font-family:'Rajdhani',sans-serif;
+  font-weight:700;
+  font-size:24px;
+  color:var(--red);
+  letter-spacing:-1px;
+  text-shadow:1px 1px 0 rgba(255,255,255,0.8);
+  line-height:1;
+}
+.logo-100 {
+  background:linear-gradient(135deg,var(--red) 0%,#c0000f 50%,var(--red) 100%);
+  padding:4px 10px;
+  display:flex; align-items:center; justify-content:center;
+  position:relative;
+  overflow:hidden;
+}
+.logo-100::before {
+  content:'';
+  position:absolute; top:0; left:0; right:0; height:50%;
+  background:linear-gradient(to bottom,rgba(255,255,255,0.18),transparent);
+  border-radius:0 0 50% 50%;
+}
+.logo-100 span {
+  font-family:'Rajdhani',sans-serif;
+  font-weight:700;
+  font-size:24px;
+  background:linear-gradient(to bottom,#fff 0%,var(--silver) 60%,#888 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  letter-spacing:-1px;
+  line-height:1;
+  position:relative;
+  z-index:1;
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,0.5));
+}
+.logo-tag {
+  font-size:9px;
+  color:#aaa;
+  margin-left:6px;
+  font-weight:600;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  line-height:1.2;
+}
+.logo-tag strong { display:block; color:var(--red); }
+
+/* ── HEADER ── */
+.header {
+  position:sticky; top:0; z-index:1000;
+  background:var(--bg);
+  border-bottom:3px solid var(--red);
+  box-shadow:0 2px 20px rgba(0,0,0,0.15);
+  transition:background .3s;
+}
+.header-inner {
+  max-width:1400px;
+  margin:0 auto;
+  padding:0 16px;
+  height:var(--header-h);
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.header-nav {
+  display:flex; align-items:center; gap:0;
+  flex:1;
+  overflow:hidden;
+}
+.header-nav a {
+  padding:6px 10px;
+  font-size:13px;
+  font-weight:600;
+  color:var(--text2);
+  white-space:nowrap;
+  border-radius:4px;
+  transition:color .2s, background .2s;
+  position:relative;
+}
+.header-nav a:hover { color:var(--red); background:rgba(227,6,19,0.06); }
+.header-nav a.active { color:var(--red); }
+.header-nav a.active::after {
+  content:'';
+  position:absolute; bottom:-2px; left:50%; transform:translateX(-50%);
+  width:60%; height:2px; background:var(--red); border-radius:2px;
+}
+
+.header-actions { display:flex; align-items:center; gap:8px; flex-shrink:0; }
+.live-btn {
+  background:linear-gradient(135deg,var(--red),#ff2233);
+  color:#fff;
+  padding:7px 14px;
+  border-radius:6px;
+  font-size:12px;
+  font-weight:700;
+  display:flex; align-items:center; gap:5px;
+  box-shadow:0 3px 10px rgba(227,6,19,0.4);
+  animation:pulse-red 2s infinite;
+  white-space:nowrap;
+}
+.live-btn .dot { width:7px; height:7px; border-radius:50%; background:#fff; animation:blink 1s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+@keyframes pulse-red { 0%,100%{box-shadow:0 3px 10px rgba(227,6,19,0.4)} 50%{box-shadow:0 3px 20px rgba(227,6,19,0.7)} }
+
+.search-bar {
+  display:flex; align-items:center;
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:5px 12px;
+  gap:6px;
+  width:160px;
+  transition:width .3s, box-shadow .3s;
+}
+.search-bar:focus-within { width:200px; box-shadow:0 0 0 2px rgba(227,6,19,0.2); }
+.search-bar input { border:none; background:none; outline:none; font-size:12px; color:var(--text); font-family:inherit; width:100%; }
+.search-bar svg { color:var(--text3); flex-shrink:0; }
+.icon-btn {
+  width:34px; height:34px;
+  border-radius:50%;
+  border:1.5px solid var(--border);
+  background:var(--bg2);
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer;
+  color:var(--text2);
+  transition:all .2s;
+}
+.icon-btn:hover { border-color:var(--red); color:var(--red); }
+
+/* ── BREAKING NEWS ── */
+.breaking {
+  background:var(--red);
+  display:flex;
+  align-items:center;
+  height:34px;
+  overflow:hidden;
+  position:relative;
+}
+.breaking-label {
+  background:#111;
+  color:#fff;
+  font-weight:700;
+  font-size:11px;
+  padding:0 14px;
+  height:100%;
+  display:flex; align-items:center;
+  white-space:nowrap;
+  gap:6px;
+  flex-shrink:0;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+.breaking-label .dot { width:6px; height:6px; border-radius:50%; background:var(--red); animation:blink 1s infinite; }
+.ticker-wrap { overflow:hidden; flex:1; }
+.ticker-inner {
+  display:flex; align-items:center;
+  animation:ticker-scroll 45s linear infinite;
+  white-space:nowrap;
+}
+.ticker-inner:hover { animation-play-state:paused; }
+.ticker-item {
+  color:#fff;
+  font-size:13px;
+  font-weight:500;
+  padding:0 30px;
+  cursor:pointer;
+  transition:color .2s;
+}
+.ticker-item:hover { color:#ffdd44; }
+.ticker-sep { color:rgba(255,255,255,0.4); font-size:18px; line-height:1; }
+@keyframes ticker-scroll { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+/* ── MAIN LAYOUT ── */
+.container { max-width:1400px; margin:0 auto; padding:0 16px; }
+.section-gap { margin-bottom:32px; }
+
+/* ── HERO SECTION ── */
+.hero-grid {
+  display:grid;
+  grid-template-columns:1fr 340px;
+  gap:16px;
+  padding:20px 0 0;
+}
+.hero-main {
+  position:relative;
+  border-radius:12px;
+  overflow:hidden;
+  cursor:pointer;
+  background:#111;
+}
+.hero-main img {
+  width:100%; aspect-ratio:16/9;
+  object-fit:cover;
+  transition:transform .4s;
+}
+.hero-main:hover img { transform:scale(1.03); }
+.hero-overlay {
+  position:absolute; inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,0.85) 0%,transparent 55%);
+  display:flex; flex-direction:column; justify-content:flex-end;
+  padding:20px;
+}
+.hero-cat {
+  display:inline-block;
+  background:var(--red);
+  color:#fff;
+  font-size:11px;
+  font-weight:700;
+  padding:2px 10px;
+  border-radius:3px;
+  margin-bottom:8px;
+  letter-spacing:.5px;
+}
+.hero-title {
+  color:#fff;
+  font-size:22px;
+  font-weight:800;
+  line-height:1.3;
+  margin-bottom:8px;
+  text-shadow:0 1px 4px rgba(0,0,0,0.5);
+}
+.hero-meta { color:#ccc; font-size:11px; display:flex; gap:10px; align-items:center; }
+.play-btn {
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  width:60px; height:60px;
+  background:rgba(227,6,19,0.9);
+  border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  backdrop-filter:blur(4px);
+  box-shadow:0 0 0 12px rgba(227,6,19,0.2);
+  transition:transform .2s, box-shadow .2s;
+  cursor:pointer;
+}
+.play-btn:hover { transform:translate(-50%,-50%) scale(1.1); box-shadow:0 0 0 18px rgba(227,6,19,0.15); }
+.play-btn svg { margin-left:4px; }
+
+.hero-sidebar { display:flex; flex-direction:column; gap:12px; }
+.hero-card {
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:10px;
+  overflow:hidden;
+  display:flex;
+  cursor:pointer;
+  transition:box-shadow .2s, transform .2s;
+  box-shadow:var(--card-shadow);
+}
+.hero-card:hover { box-shadow:0 6px 24px rgba(0,0,0,0.14); transform:translateY(-1px); }
+.hero-card-img { width:100px; flex-shrink:0; position:relative; }
+.hero-card-img img { width:100%; height:100%; object-fit:cover; }
+.hero-card-body { padding:10px 12px; flex:1; }
+.hero-card-cat { font-size:10px; color:var(--red); font-weight:700; text-transform:uppercase; letter-spacing:.5px; margin-bottom:4px; }
+.hero-card-title { font-size:13px; font-weight:700; line-height:1.4; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.hero-card-time { font-size:10px; color:var(--text3); margin-top:6px; }
+
+/* ── SECTION HEADER ── */
+.sec-head {
+  display:flex; align-items:center; gap:12px;
+  margin-bottom:16px;
+  padding-bottom:10px;
+  border-bottom:2px solid var(--border);
+  position:relative;
+}
+.sec-head::after {
+  content:'';
+  position:absolute; bottom:-2px; left:0;
+  width:80px; height:2px;
+  background:var(--red);
+}
+.sec-title {
+  font-size:20px;
+  font-weight:900;
+  color:var(--text);
+}
+.sec-title span { color:var(--red); }
+.sec-more {
+  margin-left:auto;
+  font-size:11px;
+  color:var(--red);
+  font-weight:700;
+  border:1.5px solid var(--red);
+  padding:3px 12px;
+  border-radius:20px;
+  transition:all .2s;
+  white-space:nowrap;
+}
+.sec-more:hover { background:var(--red); color:#fff; }
+
+/* ── NEWS GRID ── */
+.news-main-grid {
+  display:grid;
+  grid-template-columns:1fr 300px;
+  gap:24px;
+}
+.news-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+.news-card {
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:10px;
+  overflow:hidden;
+  cursor:pointer;
+  transition:box-shadow .2s, transform .2s;
+  box-shadow:var(--card-shadow);
+}
+.news-card:hover { box-shadow:0 8px 30px rgba(0,0,0,0.14); transform:translateY(-2px); }
+.news-card-img { position:relative; overflow:hidden; }
+.news-card-img img { width:100%; aspect-ratio:16/9; object-fit:cover; transition:transform .4s; }
+.news-card:hover .news-card-img img { transform:scale(1.06); }
+.news-card-body { padding:12px 14px; }
+.news-card-cat { font-size:10px; color:var(--red); font-weight:700; text-transform:uppercase; letter-spacing:.5px; margin-bottom:5px; display:flex; align-items:center; gap:6px; }
+.news-card-title { font-size:14px; font-weight:700; line-height:1.4; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; margin-bottom:8px; }
+.news-card-meta { display:flex; justify-content:space-between; align-items:center; }
+.news-card-time { font-size:10px; color:var(--text3); }
+.news-card-views { font-size:10px; color:var(--text3); display:flex; gap:4px; align-items:center; }
+.video-badge {
+  position:absolute; top:8px; left:8px;
+  background:rgba(0,0,0,0.75);
+  color:#fff; font-size:10px; font-weight:700;
+  padding:2px 8px; border-radius:3px;
+  display:flex; align-items:center; gap:4px;
+  backdrop-filter:blur(4px);
+}
+.video-dur {
+  position:absolute; bottom:8px; right:8px;
+  background:rgba(0,0,0,0.75);
+  color:#fff; font-size:10px; padding:2px 6px; border-radius:3px;
+}
+
+/* ── SIDEBAR ── */
+.sidebar { display:flex; flex-direction:column; gap:20px; }
+.trending-widget {
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:10px;
+  overflow:hidden;
+  box-shadow:var(--card-shadow);
+}
+.widget-head {
+  background:linear-gradient(135deg,var(--red),#ff2233);
+  color:#fff;
+  padding:12px 16px;
+  font-weight:800;
+  font-size:15px;
+  display:flex; align-items:center; gap:8px;
+}
+.trending-item {
+  display:flex; align-items:flex-start; gap:10px;
+  padding:12px 14px;
+  border-bottom:1px solid var(--border);
+  cursor:pointer;
+  transition:background .2s;
+}
+.trending-item:last-child { border-bottom:none; }
+.trending-item:hover { background:var(--bg2); }
+.trending-num { font-size:22px; font-weight:900; color:var(--red); opacity:.2; line-height:1; flex-shrink:0; width:28px; }
+.trending-title { font-size:13px; font-weight:600; line-height:1.4; }
+.trending-time { font-size:10px; color:var(--text3); margin-top:3px; }
+
+.poll-widget {
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:10px;
+  overflow:hidden;
+  box-shadow:var(--card-shadow);
+}
+.poll-body { padding:16px; }
+.poll-q { font-size:14px; font-weight:700; margin-bottom:14px; line-height:1.4; }
+.poll-opt {
+  margin-bottom:10px;
+  cursor:pointer;
+}
+.poll-opt-label { font-size:13px; margin-bottom:4px; font-weight:500; }
+.poll-bar-wrap { background:var(--bg3); border-radius:4px; height:8px; overflow:hidden; }
+.poll-bar { height:100%; border-radius:4px; background:linear-gradient(90deg,var(--red),#ff4455); transition:width 1s; }
+.poll-pct { font-size:11px; color:var(--text3); margin-top:2px; font-weight:600; }
+
+/* ── VIDEO SECTION ── */
+.video-scroll { display:flex; gap:14px; overflow-x:auto; padding-bottom:8px; scrollbar-width:thin; }
+.video-scroll::-webkit-scrollbar { height:4px; }
+.video-scroll::-webkit-scrollbar-track { background:var(--bg3); }
+.video-scroll::-webkit-scrollbar-thumb { background:var(--red); border-radius:4px; }
+.video-thumb {
+  flex:0 0 220px;
+  cursor:pointer;
+}
+.video-thumb-img { position:relative; border-radius:8px; overflow:hidden; margin-bottom:8px; }
+.video-thumb-img img { width:100%; aspect-ratio:16/9; object-fit:cover; transition:transform .3s; }
+.video-thumb:hover .video-thumb-img img { transform:scale(1.05); }
+.video-play-icon {
+  position:absolute; inset:0;
+  display:flex; align-items:center; justify-content:center;
+  background:rgba(0,0,0,0.25);
+  opacity:0; transition:opacity .2s;
+}
+.video-thumb:hover .video-play-icon { opacity:1; }
+.video-play-icon svg { color:#fff; filter:drop-shadow(0 2px 6px rgba(0,0,0,0.5)); }
+.video-title { font-size:13px; font-weight:700; line-height:1.4; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.video-meta { font-size:10px; color:var(--text3); margin-top:4px; display:flex; gap:8px; }
+
+/* ── CATEGORY SECTIONS ── */
+.cat-section { margin-bottom:36px; }
+.cat-section-inner {
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  gap:16px;
+}
+.cat-main-card {
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:10px;
+  overflow:hidden;
+  cursor:pointer;
+  box-shadow:var(--card-shadow);
+  transition:box-shadow .2s, transform .2s;
+}
+.cat-main-card:hover { box-shadow:0 8px 30px rgba(0,0,0,0.14); transform:translateY(-2px); }
+.cat-main-img { position:relative; overflow:hidden; }
+.cat-main-img img { width:100%; aspect-ratio:16/9; object-fit:cover; transition:transform .4s; }
+.cat-main-card:hover .cat-main-img img { transform:scale(1.06); }
+.cat-main-body { padding:14px; }
+.cat-main-title { font-size:17px; font-weight:800; line-height:1.4; margin-bottom:6px; }
+.cat-main-desc { font-size:12px; color:var(--text3); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+
+.cat-list-card {
+  display:flex; flex-direction:column; gap:12px;
+}
+.cat-list-item {
+  display:flex; gap:10px;
+  cursor:pointer;
+  padding-bottom:12px;
+  border-bottom:1px solid var(--border);
+  transition:opacity .2s;
+}
+.cat-list-item:last-child { border-bottom:none; padding-bottom:0; }
+.cat-list-item:hover { opacity:.8; }
+.cat-list-img { width:80px; flex-shrink:0; border-radius:6px; overflow:hidden; }
+.cat-list-img img { width:100%; aspect-ratio:4/3; object-fit:cover; }
+.cat-list-body { flex:1; }
+.cat-list-title { font-size:13px; font-weight:700; line-height:1.4; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.cat-list-time { font-size:10px; color:var(--text3); margin-top:4px; }
+
+/* ── PHOTO GALLERY ── */
+.gallery-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+}
+.gallery-item {
+  border-radius:8px; overflow:hidden; cursor:pointer;
+  position:relative;
+}
+.gallery-item img { width:100%; aspect-ratio:4/3; object-fit:cover; transition:transform .4s; }
+.gallery-item:hover img { transform:scale(1.08); }
+.gallery-overlay {
+  position:absolute; inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,0.7) 0%,transparent 55%);
+  display:flex; align-items:flex-end;
+  padding:10px;
+  color:#fff; font-size:12px; font-weight:600;
+  line-height:1.3;
+}
+
+/* ── STATE TICKER ── */
+.state-ticker {
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:12px 16px;
+  display:flex;
+  gap:10px;
+  overflow-x:auto;
+  margin-bottom:32px;
+  scrollbar-width:none;
+}
+.state-tag {
+  flex-shrink:0;
+  background:var(--bg);
+  border:1.5px solid var(--border);
+  border-radius:20px;
+  padding:5px 14px;
+  font-size:12px;
+  font-weight:600;
+  cursor:pointer;
+  transition:all .2s;
+  white-space:nowrap;
+}
+.state-tag:hover, .state-tag.active { background:var(--red); color:#fff; border-color:var(--red); }
+
+/* ── FOOTER ── */
+.footer {
+  background:#111;
+  color:#ccc;
+  margin-top:40px;
+}
+.footer-top {
+  padding:40px 16px 30px;
+  max-width:1400px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:280px 1fr;
+  gap:40px;
+}
+.footer-brand { }
+.footer-brand .logo-box { margin-bottom:12px; }
+.footer-desc { font-size:12px; color:#888; line-height:1.7; margin-bottom:16px; }
+.footer-social { display:flex; gap:10px; }
+.social-icon {
+  width:34px; height:34px;
+  border-radius:50%;
+  background:#222;
+  display:flex; align-items:center; justify-content:center;
+  font-size:14px;
+  cursor:pointer; transition:background .2s;
+  color:#fff;
+  font-weight:700;
+}
+.social-icon:hover { background:var(--red); }
+.footer-links {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:24px;
+}
+.footer-col-title { font-size:13px; font-weight:700; color:#fff; margin-bottom:12px; text-transform:uppercase; letter-spacing:.5px; }
+.footer-col a { display:block; font-size:12px; color:#888; margin-bottom:7px; transition:color .2s; }
+.footer-col a:hover { color:var(--red); }
+.footer-bottom {
+  border-top:1px solid #222;
+  padding:16px;
+  max-width:1400px;
+  margin:0 auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:11px;
+  color:#555;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+/* ── EPAPER / LIVE TAG ── */
+.epaper-btn {
+  background:transparent;
+  border:1px solid #555;
+  color:#aaa;
+  padding:2px 8px;
+  border-radius:4px;
+  font-size:10px;
+  cursor:pointer;
+  transition:all .2s;
+}
+.epaper-btn:hover { border-color:var(--red); color:var(--red); }
+
+/* ── TAG CHIP ── */
+.tag-chip {
+  display:inline-block;
+  background:rgba(227,6,19,0.1);
+  color:var(--red);
+  padding:2px 8px;
+  border-radius:3px;
+  font-size:10px;
+  font-weight:700;
+  margin-right:4px;
+}
+
+/* ── NAV MOBILE TOGGLE ── */
+.hamburger {
+  display:none;
+  flex-direction:column;
+  gap:5px;
+  cursor:pointer;
+  padding:4px;
+}
+.hamburger span {
+  display:block; width:22px; height:2px;
+  background:var(--text);
+  border-radius:2px;
+  transition:all .3s;
+}
+
+/* ── AD STRIP ── */
+.ad-strip {
+  background:linear-gradient(135deg,var(--bg3),var(--bg2));
+  border:1px solid var(--border);
+  border-radius:8px;
+  height:90px;
+  display:flex; align-items:center; justify-content:center;
+  color:var(--text3); font-size:11px; letter-spacing:2px; text-transform:uppercase;
+  margin:16px 0;
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px) {
+  .news-grid { grid-template-columns:repeat(2,1fr); }
+  .cat-section-inner { grid-template-columns:1fr 1fr; }
+  .cat-section-inner > *:last-child { display:none; }
+}
+@media(max-width:900px) {
+  .hero-grid { grid-template-columns:1fr; }
+  .hero-sidebar { flex-direction:row; overflow-x:auto; }
+  .hero-card { min-width:260px; }
+  .news-main-grid { grid-template-columns:1fr; }
+  .sidebar { display:none; }
+  .footer-top { grid-template-columns:1fr; }
+  .footer-links { grid-template-columns:repeat(2,1fr); }
+  .gallery-grid { grid-template-columns:repeat(2,1fr); }
+}
+@media(max-width:640px) {
+  .topbar .topbar-right .date-str { display:none; }
+  .header-nav { display:none; }
+  .hamburger { display:flex; }
+  .logo-tag { display:none; }
+  .news-grid { grid-template-columns:1fr; }
+  .cat-section-inner { grid-template-columns:1fr; }
+  .header-inner { gap:8px; }
+  .search-bar { width:130px; }
+  .hero-title { font-size:16px; }
+  .footer-links { grid-template-columns:1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-left">
+    <span class="date-str">शुक्रवार, 27 मार्च 2025</span>
+    <span class="topbar-sep">|</span>
+    <a href="#">हिंदी</a>
+    <span class="topbar-sep">|</span>
+    <a href="#">English</a>
+    <span class="topbar-sep">|</span>
+    <a class="wa-btn" href="#">
+      <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.484 3.488"/></svg>
+      WhatsApp चैनल
+    </a>
+    <span class="topbar-sep">|</span>
+    <a class="epaper-btn" href="#">📰 ई-पेपर</a>
+  </div>
+  <div class="topbar-right">
+    <a href="#">हमारे बारे में</a>
+    <span class="topbar-sep">|</span>
+    <a href="#">विज्ञापन</a>
+    <span class="topbar-sep">|</span>
+    <a href="#">संपर्क करें</a>
+    <span class="topbar-sep">|</span>
+    <a href="tv100-admin.html" style="color:var(--red);font-weight:700;">⚙ Admin</a>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <!-- Logo -->
+    <div class="logo-wrap" onclick="location.href='/'">
+      <div class="logo-box">
+        <div class="logo-tv"><span>TV</span></div>
+        <div class="logo-100"><span>100</span></div>
+      </div>
+      <div class="logo-tag"><strong>NEWS</strong>24×7 LIVE</div>
+    </div>
+
+    <!-- Nav -->
+    <nav class="header-nav">
+      <a href="#" class="active">होम</a>
+      <a href="#">भारत</a>
+      <a href="#">दुनिया</a>
+      <a href="#">राजनीति</a>
+      <a href="#">बिजनेस</a>
+      <a href="#">मनोरंजन</a>
+      <a href="#">खेल</a>
+      <a href="#">क्राइम</a>
+      <a href="#">टेक</a>
+      <a href="#">स्वास्थ्य</a>
+      <a href="#">वीडियो</a>
+    </nav>
+
+    <!-- Actions -->
+    <div class="header-actions">
+      <!-- Search -->
+      <div class="search-bar">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" placeholder="खबर खोजें...">
+      </div>
+      <!-- Theme toggle -->
+      <button class="icon-btn" onclick="toggleTheme()" title="Dark/Light Mode">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <!-- User -->
+      <button class="icon-btn">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </button>
+      <!-- Live TV -->
+      <a class="live-btn" href="#">
+        <span class="dot"></span>
+        LIVE TV
+      </a>
+      <!-- Hamburger -->
+      <div class="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- BREAKING NEWS -->
+<div class="breaking">
+  <div class="breaking-label"><span class="dot"></span> ब्रेकिंग</div>
+  <div class="ticker-wrap">
+    <div class="ticker-inner">
+      <span class="ticker-item">प्रधानमंत्री मोदी आज दोपहर नई आर्थिक नीति की घोषणा करेंगे</span>
+      <span class="ticker-sep">●</span>
+      <span class="ticker-item">दिल्ली में भारी बारिश की चेतावनी, IMD ने जारी किया ऑरेंज अलर्ट</span>
+      <span class="ticker-sep">●</span>
+      <span class="ticker-item">IPL 2025: मुंबई इंडियंस ने चेन्नई सुपर किंग्स को 6 विकेट से हराया</span>
+      <span class="ticker-sep">●</span>
+      <span class="ticker-item">पाकिस्तान की अर्थव्यवस्था और कमजोर, रुपये में भारी गिरावट दर्ज</span>
+      <span class="ticker-sep">●</span>
+      <span class="ticker-item">सुप्रीम कोर्ट का बड़ा फैसला: वक्फ संशोधन विधेयक पर सुनवाई होगी</span>
+      <span class="ticker-sep">●</span>
+      <span class="ticker-item">शेयर बाजार में उछाल, सेंसेक्स 1200 अंक ऊपर खुला — निवेशकों में उत्साह</span>
+      <span class="ticker-sep">●</span>
+      <!-- duplicate for seamless loop -->
+      <span class="ticker-item">प्रधानमंत्री मोदी आज दोपहर नई आर्थिक नीति की घोषणा करेंगे</span>
+      <span class="ticker-sep">●</span>
+      <span class="ticker-item">दिल्ली में भारी बारिश की चेतावनी, IMD ने जारी किया ऑरेंज अलर्ट</span>
+      <span class="ticker-sep">●</span>
+      <span class="ticker-item">IPL 2025: मुंबई इंडियंस ने चेन्नई सुपर किंग्स को 6 विकेट से हराया</span>
+      <span class="ticker-sep">●</span>
+      <span class="ticker-item">पाकिस्तान की अर्थव्यवस्था और कमजोर, रुपये में भारी गिरावट दर्ज</span>
+      <span class="ticker-sep">●</span>
+    </div>
+  </div>
+</div>
+
+<!-- AD STRIP -->
+<div class="container"><div class="ad-strip">Advertisement</div></div>
+
+<!-- HERO SECTION -->
+<div class="container section-gap">
+  <div class="hero-grid">
+    <div class="hero-main">
+      <img src="https://picsum.photos/seed/news1/900/506" alt="Top News" loading="eager">
+      <div class="play-btn">
+        <svg width="24" height="24" fill="#fff" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      </div>
+      <div class="hero-overlay">
+        <span class="hero-cat">🔴 लाइव</span>
+        <div class="hero-title">प्रधानमंत्री नरेंद्र मोदी आज शाम 5 बजे देशवासियों को संबोधित करेंगे — बड़ी आर्थिक योजना का ऐलान संभव</div>
+        <div class="hero-meta">
+          <span>📅 27 मार्च 2025</span>
+          <span>⏱ 23 मिनट पहले</span>
+          <span>👁 1.2 लाख व्यूज</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-sidebar">
+      <div class="hero-card">
+        <div class="hero-card-img"><img src="https://picsum.photos/seed/news2/200/130" alt="News"></div>
+        <div class="hero-card-body">
+          <div class="hero-card-cat">📰 राजनीति</div>
+          <div class="hero-card-title">विपक्ष ने संसद में उठाया किसान आंदोलन का मुद्दा, सरकार बचाव में</div>
+          <div class="hero-card-time">⏱ 45 मिनट पहले</div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-img"><img src="https://picsum.photos/seed/news3/200/130" alt="News"></div>
+        <div class="hero-card-body">
+          <div class="hero-card-cat">🌍 दुनिया</div>
+          <div class="hero-card-title">अमेरिका-चीन तनाव: ट्रंप ने नए टैरिफ का ऐलान किया, बाजारों में उथल-पुथल</div>
+          <div class="hero-card-time">⏱ 1 घंटे पहले</div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-img"><img src="https://picsum.photos/seed/news4/200/130" alt="News"></div>
+        <div class="hero-card-body">
+          <div class="hero-card-cat">🏏 खेल</div>
+          <div class="hero-card-title">विराट कोहली का शतक: टेस्ट में 50वें सेंचुरी से रचा इतिहास</div>
+          <div class="hero-card-time">⏱ 2 घंटे पहले</div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-img"><img src="https://picsum.photos/seed/news5/200/130" alt="News"></div>
+        <div class="hero-card-body">
+          <div class="hero-card-cat">💼 बिजनेस</div>
+          <div class="hero-card-title">रिलायंस-डिज़्नी मर्जर को CCI की मंजूरी, अब सबसे बड़ा मीडिया साम्राज्य</div>
+          <div class="hero-card-time">⏱ 3 घंटे पहले</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOP STORIES -->
+<div class="container section-gap">
+  <div class="sec-head">
+    <div class="sec-title">ताज़ा <span>खबरें</span></div>
+    <a href="#" class="sec-more">और देखें →</a>
+  </div>
+  <div class="news-main-grid">
+    <div class="news-grid">
+      <!-- Card 1 -->
+      <div class="news-card">
+        <div class="news-card-img">
+          <img src="https://picsum.photos/seed/n10/400/225" alt="">
+          <div class="video-badge">▶ वीडियो</div>
+          <div class="video-dur">3:24</div>
+        </div>
+        <div class="news-card-body">
+          <div class="news-card-cat"><span class="tag-chip">भारत</span></div>
+          <div class="news-card-title">उत्तर प्रदेश में जल संकट: 300 से अधिक गांवों में पीने के पानी की किल्लत, सरकार सतर्क</div>
+          <div class="news-card-meta">
+            <span class="news-card-time">⏱ 30 मिनट पहले</span>
+            <span class="news-card-views">👁 87K</span>
+          </div>
+        </div>
+      </div>
+      <!-- Card 2 -->
+      <div class="news-card">
+        <div class="news-card-img">
+          <img src="https://picsum.photos/seed/n11/400/225" alt="">
+        </div>
+        <div class="news-card-body">
+          <div class="news-card-cat"><span class="tag-chip">मनोरंजन</span></div>
+          <div class="news-card-title">सलमान खान की नई फिल्म 'सिकंदर' का फर्स्ट लुक रिलीज़ — फैंस में उत्साह की लहर</div>
+          <div class="news-card-meta">
+            <span class="news-card-time">⏱ 1 घंटे पहले</span>
+            <span class="news-card-views">👁 2.1L</span>
+          </div>
+        </div>
+      </div>
+      <!-- Card 3 -->
+      <div class="news-card">
+        <div class="news-card-img">
+          <img src="https://picsum.photos/seed/n12/400/225" alt="">
+          <div class="video-badge">▶ वीडियो</div>
+          <div class="video-dur">7:12</div>
+        </div>
+        <div class="news-card-body">
+          <div class="news-card-cat"><span class="tag-chip">क्राइम</span></div>
+          <div class="news-card-title">दिल्ली में बड़ा साइबर फ्रॉड: ₹50 करोड़ की ठगी में 12 गिरफ्तार, मास्टरमाइंड फरार</div>
+          <div class="news-card-meta">
+            <span class="news-card-time">⏱ 2 घंटे पहले</span>
+            <span class="news-card-views">👁 1.4L</span>
+          </div>
+        </div>
+      </div>
+      <!-- Card 4 -->
+      <div class="news-card">
+        <div class="news-card-img">
+          <img src="https://picsum.photos/seed/n13/400/225" alt="">
+        </div>
+        <div class="news-card-body">
+          <div class="news-card-cat"><span class="tag-chip">स्वास्थ्य</span></div>
+          <div class="news-card-title">AIIMS का नया शोध: रोज़ 30 मिनट की पैदल चाल से हृदय रोग का खतरा 40% कम</div>
+          <div class="news-card-meta">
+            <span class="news-card-time">⏱ 3 घंटे पहले</span>
+            <span class="news-card-views">👁 63K</span>
+          </div>
+        </div>
+      </div>
+      <!-- Card 5 -->
+      <div class="news-card">
+        <div class="news-card-img">
+          <img src="https://picsum.photos/seed/n14/400/225" alt="">
+          <div class="video-badge">▶ वीडियो</div>
+          <div class="video-dur">4:55</div>
+        </div>
+        <div class="news-card-body">
+          <div class="news-card-cat"><span class="tag-chip">टेक्नोलॉजी</span></div>
+          <div class="news-card-title">Jio का नया धमाका: ₹199 में अनलिमिटेड 5G — Airtel और Vi को कड़ी टक्कर</div>
+          <div class="news-card-meta">
+            <span class="news-card-time">⏱ 4 घंटे पहले</span>
+            <span class="news-card-views">👁 98K</span>
+          </div>
+        </div>
+      </div>
+      <!-- Card 6 -->
+      <div class="news-card">
+        <div class="news-card-img">
+          <img src="https://picsum.photos/seed/n15/400/225" alt="">
+        </div>
+        <div class="news-card-body">
+          <div class="news-card-cat"><span class="tag-chip">दुनिया</span></div>
+          <div class="news-card-title">यूक्रेन-रूस युद्ध: NATO देशों ने यूक्रेन को भेजे अत्याधुनिक हथियार, रूस ने दी चेतावनी</div>
+          <div class="news-card-meta">
+            <span class="news-card-time">⏱ 5 घंटे पहले</span>
+            <span class="news-card-views">👁 77K</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <!-- Trending -->
+      <div class="trending-widget">
+        <div class="widget-head">🔥 ट्रेंडिंग न्यूज़</div>
+        <div class="trending-item"><div class="trending-num">1</div><div><div class="trending-title">मोदी का बड़ा ऐलान — 10 लाख नौकरियां</div><div class="trending-time">⏱ 20 मिनट पहले</div></div></div>
+        <div class="trending-item"><div class="trending-num">2</div><div><div class="trending-title">IPL 2025: KKR ने LSG को 9 विकेट से रौंदा</div><div class="trending-time">⏱ 1 घंटे पहले</div></div></div>
+        <div class="trending-item"><div class="trending-num">3</div><div><div class="trending-title">बिहार में भूकंप के तेज झटके, रिक्टर 5.4</div><div class="trending-time">⏱ 2 घंटे पहले</div></div></div>
+        <div class="trending-item"><div class="trending-num">4</div><div><div class="trending-title">पेट्रोल ₹6 सस्ता — नई दरें आज से लागू</div><div class="trending-time">⏱ 3 घंटे पहले</div></div></div>
+        <div class="trending-item"><div class="trending-num">5</div><div><div class="trending-title">अरुणाचल प्रदेश: चीनी घुसपैठ की कोशिश नाकाम</div><div class="trending-time">⏱ 4 घंटे पहले</div></div></div>
+      </div>
+      <!-- Poll -->
+      <div class="poll-widget">
+        <div class="widget-head">📊 TV100 Poll</div>
+        <div class="poll-body">
+          <div class="poll-q">क्या सरकार को पेट्रोल की कीमतें और कम करनी चाहिए?</div>
+          <div class="poll-opt">
+            <div class="poll-opt-label">हाँ, ज़रूर कम करें</div>
+            <div class="poll-bar-wrap"><div class="poll-bar" style="width:68%"></div></div>
+            <div class="poll-pct">68%</div>
+          </div>
+          <div class="poll-opt">
+            <div class="poll-opt-label">नहीं, ठीक है अभी</div>
+            <div class="poll-bar-wrap"><div class="poll-bar" style="width:22%;background:linear-gradient(90deg,#555,#777)"></div></div>
+            <div class="poll-pct">22%</div>
+          </div>
+          <div class="poll-opt">
+            <div class="poll-opt-label">कुछ नहीं कह सकते</div>
+            <div class="poll-bar-wrap"><div class="poll-bar" style="width:10%;background:linear-gradient(90deg,#aaa,#ccc)"></div></div>
+            <div class="poll-pct">10%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- VIDEO SECTION -->
+<div class="container section-gap">
+  <div class="sec-head">
+    <div class="sec-title">🎬 वायरल <span>वीडियो</span></div>
+    <a href="#" class="sec-more">सभी वीडियो →</a>
+  </div>
+  <div class="video-scroll">
+    <div class="video-thumb">
+      <div class="video-thumb-img">
+        <img src="https://picsum.photos/seed/v1/440/247" alt="">
+        <div class="video-play-icon"><svg width="36" height="36" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="rgba(227,6,19,0.85)"/><path d="M10 8l6 4-6 4V8z" fill="white"/></svg></div>
+        <div class="video-dur">5:47</div>
+      </div>
+      <div class="video-title">पीएम मोदी का भाषण: 'भारत 2047 तक विश्व की सबसे बड़ी अर्थव्यवस्था बनेगा'</div>
+      <div class="video-meta"><span>⏱ 1 घंटे पहले</span><span>👁 3.4L</span></div>
+    </div>
+    <div class="video-thumb">
+      <div class="video-thumb-img">
+        <img src="https://picsum.photos/seed/v2/440/247" alt="">
+        <div class="video-play-icon"><svg width="36" height="36" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="rgba(227,6,19,0.85)"/><path d="M10 8l6 4-6 4V8z" fill="white"/></svg></div>
+        <div class="video-dur">8:12</div>
+      </div>
+      <div class="video-title">विराट कोहली का ऐतिहासिक शतक: पूरे स्टेडियम ने दी खड़े होकर सलामी</div>
+      <div class="video-meta"><span>⏱ 2 घंटे पहले</span><span>👁 5.1L</span></div>
+    </div>
+    <div class="video-thumb">
+      <div class="video-thumb-img">
+        <img src="https://picsum.photos/seed/v3/440/247" alt="">
+        <div class="video-play-icon"><svg width="36" height="36" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="rgba(227,6,19,0.85)"/><path d="M10 8l6 4-6 4V8z" fill="white"/></svg></div>
+        <div class="video-dur">2:33</div>
+      </div>
+      <div class="video-title">दिल्ली: बीच बाज़ार में हुई गोलीबारी, एक की मौत — पुलिस जांच में जुटी</div>
+      <div class="video-meta"><span>⏱ 3 घंटे पहले</span><span>👁 2.9L</span></div>
+    </div>
+    <div class="video-thumb">
+      <div class="video-thumb-img">
+        <img src="https://picsum.photos/seed/v4/440/247" alt="">
+        <div class="video-play-icon"><svg width="36" height="36" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="rgba(227,6,19,0.85)"/><path d="M10 8l6 4-6 4V8z" fill="white"/></svg></div>
+        <div class="video-dur">11:05</div>
+      </div>
+      <div class="video-title">राहुल गांधी की प्रेस कॉन्फ्रेंस: 'सरकार किसानों की आवाज़ सुने'</div>
+      <div class="video-meta"><span>⏱ 4 घंटे पहले</span><span>👁 1.7L</span></div>
+    </div>
+    <div class="video-thumb">
+      <div class="video-thumb-img">
+        <img src="https://picsum.photos/seed/v5/440/247" alt="">
+        <div class="video-play-icon"><svg width="36" height="36" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="rgba(227,6,19,0.85)"/><path d="M10 8l6 4-6 4V8z" fill="white"/></svg></div>
+        <div class="video-dur">4:22</div>
+      </div>
+      <div class="video-title">Jio vs Airtel: ₹199 में कौन देगा बेहतर 5G सर्विस? जानें पूरा विश्लेषण</div>
+      <div class="video-meta"><span>⏱ 5 घंटे पहले</span><span>👁 4.2L</span></div>
+    </div>
+    <div class="video-thumb">
+      <div class="video-thumb-img">
+        <img src="https://picsum.photos/seed/v6/440/247" alt="">
+        <div class="video-play-icon"><svg width="36" height="36" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="rgba(227,6,19,0.85)"/><path d="M10 8l6 4-6 4V8z" fill="white"/></svg></div>
+        <div class="video-dur">6:44</div>
+      </div>
+      <div class="video-title">अयोध्या राम मंदिर: प्राण प्रतिष्ठा के बाद पहले वर्षगांठ का भव्य आयोजन</div>
+      <div class="video-meta"><span>⏱ 6 घंटे पहले</span><span>👁 7.8L</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- BHARAT SECTION -->
+<div class="container cat-section">
+  <div class="sec-head">
+    <div class="sec-title">🇮🇳 <span>भारत</span></div>
+    <a href="#" class="sec-more">सभी खबरें →</a>
+  </div>
+  <div class="cat-section-inner">
+    <div class="cat-main-card">
+      <div class="cat-main-img"><img src="https://picsum.photos/seed/bharat1/800/450" alt=""></div>
+      <div class="cat-main-body">
+        <div class="news-card-cat"><span class="tag-chip">भारत</span></div>
+        <div class="cat-main-title">महाराष्ट्र में भारी बारिश: 15 जिले प्रभावित, NDRF की टीमें तैनात — 50 हज़ार लोगों को निकाला गया</div>
+        <div class="cat-main-desc">राज्य के कई हिस्सों में नदियाँ उफान पर हैं और बाढ़ का खतरा मंडरा रहा है। सरकार ने राहत कैंप स्थापित किए हैं।</div>
+        <div class="news-card-meta" style="margin-top:10px"><span class="news-card-time">⏱ 1 घंटे पहले</span><span class="news-card-views">👁 1.8L</span></div>
+      </div>
+    </div>
+    <div class="cat-list-card">
+      <div class="cat-list-item"><div class="cat-list-img"><img src="https://picsum.photos/seed/b2/200/150" alt=""></div><div class="cat-list-body"><div class="cat-list-title">गुजरात में बनेगा देश का सबसे बड़ा सेमीकंडक्टर प्लांट — ₹1.5 लाख करोड़ का निवेश</div><div class="cat-list-time">⏱ 2 घंटे पहले</div></div></div>
+      <div class="cat-list-item"><div class="cat-list-img"><img src="https://picsum.photos/seed/b3/200/150" alt=""></div><div class="cat-list-body"><div class="cat-list-title">दिल्ली मेट्रो फेज-4 का काम तेज: 2026 तक तैयार होंगे नए स्टेशन</div><div class="cat-list-time">⏱ 3 घंटे पहले</div></div></div>
+      <div class="cat-list-item"><div class="cat-list-img"><img src="https://picsum.photos/seed/b4/200/150" alt=""></div><div class="cat-list-body"><div class="cat-list-title">राजस्थान में भ्रष्टाचार पर बड़ी कार्रवाई, IAS अधिकारी समेत 8 गिरफ्तार</div><div class="cat-list-time">⏱ 4 घंटे पहले</div></div></div>
+    </div>
+    <div class="cat-list-card">
+      <div class="cat-list-item"><div class="cat-list-img"><img src="https://picsum.photos/seed/b5/200/150" alt=""></div><div class="cat-list-body"><div class="cat-list-title">कश्मीर में पर्यटन उद्योग को पंख: रिकॉर्ड 1 करोड़ पर्यटक आए इस साल</div><div class="cat-list-time">⏱ 5 घंटे पहले</div></div></div>
+      <div class="cat-list-item"><div class="cat-list-img"><img src="https://picsum.photos/seed/b6/200/150" alt=""></div><div class="cat-list-body"><div class="cat-list-title">ओडिशा: फणी जैसा चक्रवात आने की आशंका, तटीय जिलों में अलर्ट जारी</div><div class="cat-list-time">⏱ 6 घंटे पहले</div></div></div>
+      <div class="cat-list-item"><div class="cat-list-img"><img src="https://picsum.photos/seed/b7/200/150" alt=""></div><div class="cat-list-body"><div class="cat-list-title">तमिलनाडु चुनाव: DMK और AIADMK में जोर-आज़माइश, BJP को मिल सकता है फायदा</div><div class="cat-list-time">⏱ 7 घंटे पहले</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- STATE TICKER -->
+<div class="container">
+  <div class="state-ticker">
+    <div class="state-tag active">सभी राज्य</div>
+    <div class="state-tag">उत्तर प्रदेश</div>
+    <div class="state-tag">दिल्ली</div>
+    <div class="state-tag">महाराष्ट्र</div>
+    <div class="state-tag">राजस्थान</div>
+    <div class="state-tag">बिहार</div>
+    <div class="state-tag">मध्य प्रदेश</div>
+    <div class="state-tag">गुजरात</div>
+    <div class="state-tag">पश्चिम बंगाल</div>
+    <div class="state-tag">पंजाब</div>
+    <div class="state-tag">हरियाणा</div>
+    <div class="state-tag">झारखंड</div>
+    <div class="state-tag">छत्तीसगढ़</div>
+    <div class="state-tag">तेलंगाना</div>
+    <div class="state-tag">कर्नाटक</div>
+    <div class="state-tag">केरल</div>
+  </div>
+</div>
+
+<!-- POLITICS SECTION -->
+<div class="container cat-section">
+  <div class="sec-head">
+    <div class="sec-title">🏛️ <span>राजनीति</span></div>
+    <a href="#" class="sec-more">और देखें →</a>
+  </div>
+  <div class="cat-section-inner">
+    <div class="cat-main-card">
+      <div class="cat-main-img"><img src="https://picsum.photos/seed/pol1/800/450" alt=""></div>
+      <div class="cat-main-body">
+        <div class="news-card-cat"><span class="tag-chip">राजनीति</span></div>
+        <div class="cat-main-title">लोकसभा में हंगामा: विपक्ष ने वॉकआउट किया, सरकार पर EVM की विश्वसनीयता पर सवाल</div>
+        <div class="cat-main-desc">कांग्रेस नेता ने कहा कि यह लोकतंत्र के लिए सबसे बड़ा खतरा है। सत्तापक्ष ने आरोपों को निराधार बताया।</div>
+        <div class="news-card-meta" style="margin-top:10px"><span class="news-card-time">⏱ 2 घंटे पहले</span><span class="news-card-views">👁 2.3L</span></div>
+      </div>
+    </div>
+    <div class="cat-list-card">
+      <div class="cat-list-item"><div class="cat-list-img"><img src="https://picsum.photos/seed/p2/200/150" alt=""></div><div class="cat-list-body"><div class="cat-list-title">केजरीवाल का बड़ा ऐलान: 'दिल्ली में फिर से AAP सरकार बनेगी'</div><div class="cat-list-time">⏱ 3 घंटे पहले</div></div></div>
+      <div class="cat-list-item"><div class="cat-list-img"><img src="https://picsum.photos/seed/p3/200/150" alt=""></div><div class="cat-list-body"><div class="cat-list-title">अमित शाह ने नक्सल प्रभावित क्षेत्रों में बड़े ऑपरेशन का संकेत दिया</div><div class="cat-list-time">⏱ 4 घंटे पहले</div></div></div>
+      <div class="cat-list-item"><div class="cat-list-img"><img src="https://picsum.photos/seed/p4/200/150" alt=""></div><div class="cat-list-body"><div class="cat-list-title">NDA में फूट? जेडीयू नेता ने BJP पर साधा निशाना, दिल्ली में हलचल</div><div class="cat-list-time">⏱ 5 घंटे पहले</div></div></div>
+    </div>
+    <div class="cat-list-card">
+      <div class="cat-list-item"><div class="cat-list-img"><img src="https://picsum.photos/seed/p5/200/150" alt=""></div><div class="cat-list-body"><div class="cat-list-title">ममता बनर्जी की सभा में लाखों की भीड़: 'TMC ही बंगाल की असली ताकत'</div><div class="cat-list-time">⏱ 6 घंटे पहले</div></div></div>
+      <div class="cat-list-item"><div class="cat-list-img"><img src="https://picsum.photos/seed/p6/200/150" alt=""></div><div class="cat-list-body"><div class="cat-list-title">राज्यसभा में पास हुआ डेटा प्रोटेक्शन बिल, जानें आप पर क्या होगा असर</div><div class="cat-list-time">⏱ 7 घंटे पहले</div></div></div>
+      <div class="cat-list-item"><div class="cat-list-img"><img src="https://picsum.photos/seed/p7/200/150" alt=""></div><div class="cat-list-body"><div class="cat-list-title">हिमाचल में राजनीतिक हलचल: कांग्रेस विधायकों ने मुख्यमंत्री को लिखा खुला पत्र</div><div class="cat-list-time">⏱ 8 घंटे पहले</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PHOTO GALLERY -->
+<div class="container section-gap">
+  <div class="sec-head">
+    <div class="sec-title">📸 <span>फ़ोटो गैलरी</span></div>
+    <a href="#" class="sec-more">सभी देखें →</a>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="https://picsum.photos/seed/g1/400/300" alt="">
+      <div class="gallery-overlay">बजट 2025: संसद में वित्त मंत्री की प्रेस कॉन्फ्रेंस</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://picsum.photos/seed/g2/400/300" alt="">
+      <div class="gallery-overlay">IPL सीज़न का रंगारंग आगाज़ — मुंबई में जलसा</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://picsum.photos/seed/g3/400/300" alt="">
+      <div class="gallery-overlay">अयोध्या में प्राण प्रतिष्ठा वर्षगांठ — भव्य उत्सव</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://picsum.photos/seed/g4/400/300" alt="">
+      <div class="gallery-overlay">रामसर आर्द्रभूमि: भारत की नई पहचान — UNESCO ने सराहा</div>
+    </div>
+  </div>
+</div>
+
+<!-- AD STRIP -->
+<div class="container"><div class="ad-strip">Advertisement — TV100 Premium</div></div>
+
+<!-- SPORTS SECTION -->
+<div class="container cat-section">
+  <div class="sec-head">
+    <div class="sec-title">🏏 <span>खेल</span></div>
+    <a href="#" class="sec-more">और खेल खबरें →</a>
+  </div>
+  <div class="news-grid">
+    <div class="news-card"><div class="news-card-img"><img src="https://picsum.photos/seed/s1/400/225" alt=""><div class="video-badge">▶ वीडियो</div><div class="video-dur">6:14</div></div><div class="news-card-body"><div class="news-card-cat"><span class="tag-chip">क्रिकेट</span></div><div class="news-card-title">टेस्ट चैंपियनशिप: भारत ने इंग्लैंड को पारी से हराया, फाइनल में जगह पक्की</div><div class="news-card-meta"><span class="news-card-time">⏱ 1 घंटे पहले</span><span class="news-card-views">👁 4.7L</span></div></div></div>
+    <div class="news-card"><div class="news-card-img"><img src="https://picsum.photos/seed/s2/400/225" alt=""></div><div class="news-card-body"><div class="news-card-cat"><span class="tag-chip">फुटबॉल</span></div><div class="news-card-title">ISL 2025: मुंबई सिटी FC ने जीता खिताब, मनु का जादू चला</div><div class="news-card-meta"><span class="news-card-time">⏱ 2 घंटे पहले</span><span class="news-card-views">👁 1.1L</span></div></div></div>
+    <div class="news-card"><div class="news-card-img"><img src="https://picsum.photos/seed/s3/400/225" alt=""><div class="video-badge">▶ वीडियो</div><div class="video-dur">3:50</div></div><div class="news-card-body"><div class="news-card-cat"><span class="tag-chip">बैडमिंटन</span></div><div class="news-card-title">पीवी सिंधु ने ऑल इंग्लैंड ओपन जीता, देश में जश्न का माहौल</div><div class="news-card-meta"><span class="news-card-time">⏱ 3 घंटे पहले</span><span class="news-card-views">👁 88K</span></div></div></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo-box" style="height:40px;margin-bottom:14px">
+        <div class="logo-tv"><span style="font-size:20px;font-family:Rajdhani,sans-serif;font-weight:700;color:#E30613">TV</span></div>
+        <div class="logo-100"><span style="font-size:20px;font-family:Rajdhani,sans-serif;font-weight:700;background:linear-gradient(to bottom,#fff,#C0C0C0,#888);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">100</span></div>
+      </div>
+      <div class="footer-desc">TV100 News — भारत का सबसे तेज़ और विश्वसनीय हिंदी न्यूज़ चैनल। 24×7 ताज़ा खबरें, लाइव अपडेट, और गहरी पत्रकारिता। आपकी आवाज़, हमारी ज़िम्मेदारी।</div>
+      <div class="footer-social">
+        <div class="social-icon">f</div>
+        <div class="social-icon">𝕏</div>
+        <div class="social-icon">▶</div>
+        <div class="social-icon">📷</div>
+        <div class="social-icon">in</div>
+      </div>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <div class="footer-col-title">समाचार</div>
+        <a href="#">भारत</a><a href="#">दुनिया</a><a href="#">राजनीति</a><a href="#">बिजनेस</a><a href="#">मनोरंजन</a><a href="#">खेल</a><a href="#">क्राइम</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">राज्य</div>
+        <a href="#">उत्तर प्रदेश</a><a href="#">दिल्ली</a><a href="#">महाराष्ट्र</a><a href="#">राजस्थान</a><a href="#">बिहार</a><a href="#">मध्य प्रदेश</a><a href="#">गुजरात</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">TV100 परिवार</div>
+        <a href="#">TV100 HD</a><a href="#">TV100 Plus</a><a href="#">TV100 Bharat</a><a href="#">TV100 App</a><a href="#">ई-पेपर</a><a href="#">पॉडकास्ट</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">कंपनी</div>
+        <a href="#">हमारे बारे में</a><a href="#">संपर्क करें</a><a href="#">विज्ञापन</a><a href="#">करियर</a><a href="#">निजता नीति</a><a href="#">नियम व शर्तें</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 TV100 News Network Pvt. Ltd. सर्वाधिकार सुरक्षित।</span>
+    <span>📍 पंजीकृत कार्यालय: TV100 टॉवर, नोएडा, उत्तर प्रदेश — 201301</span>
+    <span>Made with ❤️ in India</span>
+  </div>
+</footer>
+
+<script>
+function toggleTheme() {
+  const html = document.documentElement;
+  html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark';
+}
+// State tag toggle
+document.querySelectorAll('.state-tag').forEach(tag => {
+  tag.addEventListener('click', function() {
+    document.querySelectorAll('.state-tag').forEach(t => t.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+// Poll interactivity
+document.querySelectorAll('.poll-opt').forEach(opt => {
+  opt.addEventListener('click', function() {
+    this.style.opacity = '.7';
+    setTimeout(() => this.style.opacity = '1', 200);
+  });
+});
+</script>
+</body>
+</html>
